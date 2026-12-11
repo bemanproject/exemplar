@@ -36,24 +36,24 @@ struct Pair {
 // e.g., pairs with identity: Pair{1, one}, Pair{2, two}, Pair{3, three}
 // e.g., pairs with custom projection: {1:one, 2:two, 3:three}
 template <std::ranges::input_range R, typename Projection>
-void print_helper(const std::string_view rem, R&& range, Projection projection) {
+void print_helper(const std::string_view rem, R& ranges, Projection projection) {
     std::cout << rem << '{';
-    std::ranges::for_each(range, [O = 0](const auto& o) mutable { std::cout << (O++ ? ", " : "") << o; }, projection);
+    std::ranges::for_each(ranges, [O = 0](const auto& o) mutable { std::cout << (O++ ? ", " : "") << o; }, projection);
     std::cout << "}\n";
-};
+}
 
 // Print wrapper with exe::identity.
 template <std::ranges::input_range R,
           typename Projection = exe::identity> // <- Notice the default projection.
-void print_beman(const std::string_view rem, R&& range, Projection projection = {}) {
-    print_helper(rem, range, projection);
+void print_beman(const std::string_view rem, R& ranges, Projection projection = {}) {
+    print_helper(rem, ranges, projection);
 }
 
 // Print wrapper with std::identity.
 template <std::ranges::input_range R,
           typename Projection = std::identity> // <- Notice the default projection.
-void print_std(const std::string_view rem, R&& range, Projection projection = {}) {
-    print_helper(rem, range, projection);
+void print_std(const std::string_view rem, R& ranges, Projection projection = {}) {
+    print_helper(rem, ranges, projection);
 }
 
 int main() {
@@ -63,7 +63,17 @@ int main() {
         {2, "two"},
         {3, "three"},
     };
-
+std::vector<auto> test;
+for(int i = 0; i < 7; i++) {
+std::ranges::for_earch(pairs, [](const auto& p)){
+if(p == int) {
+test.push_back(p);
+} else if(p == std::string) {
+test.push_back(p);
+} else {
+    std::cerr << "Unknown type in pairs: " << p << '\n';
+}}
+}
     // Print the pairs using the default projection.
     std::cout << "Default projection:\n";
     print_beman("\tpairs with beman: ", pairs);
