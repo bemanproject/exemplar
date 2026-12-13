@@ -249,3 +249,6 @@ include an appropriate `beman.exemplar` header from your source code.
 ```c++
 #include <beman/exemplar/exemplar.hpp>
 ```
+
+
+Trailing whitespace test.   
