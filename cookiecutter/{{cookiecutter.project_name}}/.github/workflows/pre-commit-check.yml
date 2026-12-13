@@ -2,9 +2,7 @@
 name: Lint Check (pre-commit)
 
 on:
-  # We have to use pull_request_target here as pull_request does not grant
-  # enough permission for reviewdog
-  pull_request_target:
+  pull_request:
   push:
     branches:
       - main
@@ -17,4 +15,4 @@ permissions:
 
 jobs:
   pre-commit:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-pre-commit.yml@1.7.5
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-pre-commit.yml@9912ca3f04ce3d35a41a57ed8ee7d42374f13b31 # ednolan_ai_sward_bug_4_precommit_pull_request
