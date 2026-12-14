@@ -46,4 +46,4 @@ repos:
     hooks:
       - id: embd-status
 
-exclude: 'cookiecutter/|infra/|port/'
+exclude: 'copier/|infra/|port/'
