@@ -11,6 +11,8 @@
 
 {% if generating_exemplar %}
 #if BEMAN_EXEMPLAR_USE_MODULES()
+import beman.{{project_name}};
+
 import std;
 #else
     #include <algorithm>

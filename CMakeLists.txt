@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
-cmake_minimum_required(VERSION 3.30...4.4)
+cmake_minimum_required(VERSION 3.30...4.5)
 
 include(infra/cmake/enable-experimental-import-std.cmake)
 
@@ -28,6 +28,15 @@ option(
 option(BEMAN_EXEMPLAR_USE_MODULES "Provide beman.exemplar as a C++ module" OFF)
 
 if(BEMAN_EXEMPLAR_USE_MODULES)
+    if(
+        NOT CMAKE_CXX_STDLIB_MODULES_JSON
+        AND CMAKE_VERSION VERSION_GREATER_EQUAL "4.5.0"
+    )
+        message(
+            FATAL_ERROR
+            "BEMAN_EXEMPLAR_USE_MODULES requires CMAKE_CXX_STDLIB_MODULES_JSON"
+        )
+    endif()
     set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 endif()
 
@@ -58,7 +67,10 @@ if(BEMAN_EXEMPLAR_USE_MODULES)
                     "${CMAKE_CURRENT_SOURCE_DIR}/include"
                     "${CMAKE_CURRENT_BINARY_DIR}/include"
     )
-    set_target_properties(beman.exemplar PROPERTIES CXX_MODULE_STD ON)
+    if(CMAKE_VERSION VERSION_LESS "4.5.0")
+        # Note: was only a CMAKE_EXPERIMENTAL_CXX_IMPORT_STD feature! CK
+        set_target_properties(beman.exemplar PROPERTIES CXX_MODULE_STD ON)
+    endif()
     target_compile_features(beman.exemplar PUBLIC cxx_std_23)
 else()
     target_sources(
