@@ -28,6 +28,19 @@ option(
 option(BEMAN_EXEMPLAR_USE_MODULES "Provide beman.exemplar as a C++ module" OFF)
 
 if(BEMAN_EXEMPLAR_USE_MODULES)
+    # import std needs C++23 or newer. [cmake.passive_projects] and
+    # [cmake.passive_targets] forbid raising the user's C++ standard, so check it.
+    if(
+        NOT DEFINED CMAKE_CXX_STANDARD
+        OR CMAKE_CXX_STANDARD EQUAL 98
+        OR CMAKE_CXX_STANDARD LESS 23
+    )
+        message(
+            FATAL_ERROR
+            "BEMAN_EXEMPLAR_USE_MODULES=ON needs C++23 or newer for import std. "
+            "Configure with -DCMAKE_CXX_STANDARD=23 (or newer)."
+        )
+    endif()
     set(CMAKE_CXX_SCAN_FOR_MODULES ON)
 endif()
 
@@ -59,7 +72,6 @@ if(BEMAN_EXEMPLAR_USE_MODULES)
                     "${CMAKE_CURRENT_BINARY_DIR}/include"
     )
     set_target_properties(beman.exemplar PROPERTIES CXX_MODULE_STD ON)
-    target_compile_features(beman.exemplar PUBLIC cxx_std_23)
 else()
     target_sources(
         beman.exemplar

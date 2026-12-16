@@ -9,3 +9,5 @@ disabled_rules:
   - readme.title
 ignored_paths:
   - infra/
+  # copier/ holds the Jinja template sources, not files of this library.
+  - copier/

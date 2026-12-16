@@ -16,8 +16,10 @@ disabled_rules:
   - release.godbolt_trunk_version
   # TODO: Enable once the main library target is built unconditionally by default. The modules toggle currently chooses STATIC vs INTERFACE via conditional add_library.
   - cmake.default
-  # TODO: Enable once module builds no longer rely on target_compile_features PUBLIC (needs separate design; removing it today breaks module support).
-  - cmake.passive_targets
 {% endif %}
 ignored_paths:
   - infra/
+{% if generating_exemplar %}
+  # copier/ holds the Jinja template sources, not files of this library.
+  - copier/
+{% endif %}
