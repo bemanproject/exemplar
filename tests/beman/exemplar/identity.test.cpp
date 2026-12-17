@@ -5,6 +5,8 @@
 #include <beman/exemplar/identity.hpp>
 
 #if BEMAN_EXEMPLAR_USE_MODULES()
+import beman.exemplar;
+
 import std;
 #else
     #include <algorithm>
