@@ -171,7 +171,7 @@ This project requires at least the following to build:
 
 * A C++ compiler that conforms to the C++{{minimum_cpp_build_version}} standard or greater
 * CMake 3.30 or later
-* (Test Only) GoogleTest
+* (Test Only) {{ "Catch2" if unit_test_library == "catch2" else "GoogleTest" }}
 
 You can disable building tests by setting CMake option `BEMAN_{{project_name.upper()}}_BUILD_TESTS` to
 `OFF` when configuring the project.
