@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
-if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.4.0")
+if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.5.0")
+    # import std is no longer experimental, so there is nothing to enable.
+elseif(CMAKE_VERSION VERSION_GREATER_EQUAL "4.4.0")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD
         "f35a9ac6-8463-4d38-8eec-5d6008153e7d"
     )
