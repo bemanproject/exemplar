@@ -206,7 +206,8 @@ itself, you need to add support for the Beman project's [vcpkg
 registry](https://github.com/bemanproject/vcpkg-registry) by configuring a
 `vcpkg-configuration.json` file (which exemplar [provides](vcpkg-configuration.json)).
 
-Then, simply run `vcpkg install beman-exemplar`.
+Then, simply run `vcpkg install beman-exemplar`; or, to install it as a C++ module, `vcpkg
+install beman-exemplar[modules]`.
 
 #### Manual
 
