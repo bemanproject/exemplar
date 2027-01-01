@@ -69,12 +69,29 @@ the project's dependencies, including GoogleTest.
 
 Example commands:
 
+*Normal build:*
+
 ```shell
 cmake \
   -B build \
   -S . \
   -DCMAKE_CXX_STANDARD=17 \
   -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+cmake --build build
+ctest --test-dir build
+```
+
+*Modules build*
+
+```shell
+cmake \
+  -B build \
+  -S . \
+  -G Ninja \
+  -DCMAKE_CXX_STANDARD=23 \
+  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+  -DVCPKG_MANIFEST_FEATURES=modules \
+  -DBEMAN_EXEMPLAR_USE_MODULES=ON
 cmake --build build
 ctest --test-dir build
 ```

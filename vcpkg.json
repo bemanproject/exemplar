@@ -6,5 +6,10 @@
       "name": "gtest",
       "host": true
     }
-  ]
+  ],
+  "features": {
+    "modules": {
+      "description": "Build beman.exemplar as a C++ module"
+    }
+  }
 }
