@@ -22,7 +22,7 @@ permissions:
 jobs:
 
   preset-test:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-preset-test.yml@cfffffdd7605a64dd2a3e2b1fd376ddd16e50838 # 1.8.1
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-preset-test.yml@efed8a74eab15726699d62ce9139972c78577193 # 1.8.2
     with:
       matrix_config: >
         [
@@ -37,7 +37,7 @@ jobs:
         ]
 
   build-and-test:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@cfffffdd7605a64dd2a3e2b1fd376ddd16e50838 # 1.8.1
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@efed8a74eab15726699d62ce9139972c78577193 # 1.8.2
     with:
       matrix_config: >
         {
@@ -176,7 +176,7 @@ jobs:
         }
 
   vcpkg-ci:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-vcpkg-ci.yml@cfffffdd7605a64dd2a3e2b1fd376ddd16e50838 # 1.8.1
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-vcpkg-ci.yml@efed8a74eab15726699d62ce9139972c78577193 # 1.8.2
     with:
       port_name: beman-{{project_name.replace('_', '-')}}
       feature_combinations: |
@@ -191,4 +191,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-create-issue-when-fault.yml@cfffffdd7605a64dd2a3e2b1fd376ddd16e50838 # 1.8.1
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-create-issue-when-fault.yml@efed8a74eab15726699d62ce9139972c78577193 # 1.8.2
